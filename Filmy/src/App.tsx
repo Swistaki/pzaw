@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
   
 function App () {
     const [formData, setFormData] = useState({
@@ -24,12 +24,12 @@ function App () {
         console.log(formData);
     }
 
-    function validateForm() {
-        if (formData.imiePostaci.trim().length < 3 && formData.imiePostaci.trim().length > 20) {
+    function validateForm(event: any) {
+        if (formData.imiePostaci.trim().length < 3 || formData.imiePostaci.trim().length > 20) {
             alert("Imie postaci powinno się mieścić w przedziale 3-20 znaków");
             return false;
         }
-        if (formData.poziomPostaci < 1 && formData.poziomPostaci > 100) {
+        if (formData.poziomPostaci < 1 || formData.poziomPostaci > 100) {
             alert("Poziom postaci powinien się mieścić w przedziale 1-100");
             return false;
         }
@@ -37,8 +37,22 @@ function App () {
             alert("Opis postaci nie powinien być dłuższy niż 200 znaków")
             return false;   
         }
+        else {
+            handleSubmit(event) 
+        }
     }
 
+    function czyszczenie() {
+        setFormData({
+            imiePostaci: "",
+            rasaPostaci: "",
+            klasaPostaci: "",
+            poziomPostaci: 1,
+            opisPostaci: "",
+            publicznaPostac: true
+        });
+    }
+    
     return (
         <form onSubmit={handleSubmit}>
             <label htmlFor="imiePostaci">Podaj imie postaci </label>
@@ -47,6 +61,10 @@ function App () {
                 value={formData.imiePostaci}
                 id = "imiePostaci"
                 name = "imiePostaci"
+                // onChange={(event) => {
+                //     handleChange(event);
+                //     validateForm(event);
+                // }}
                 onChange={handleChange}
                 required
             />
@@ -57,7 +75,7 @@ function App () {
             <select
                 id="rasaPostaci"
                 name="rasaPostaci"
-                value={formData.rasaPostaci}
+                value={formData.rasaPostaci}    
                 onChange={handleChange}
                 required
             >
@@ -119,17 +137,22 @@ function App () {
 
             <br />
 
-            <button onClick={validateForm} >Utwórz postać</button>
-            {/* <button
+            <button
                 type="button"
-                className="input-group-btn btn-outline"
-                onClick={() => handleChange("")}
+                onClick={validateForm}
+            >
+                Utwórz postać
+            </button>
+
+            <button
+                type="button"
+                onClick={czyszczenie}
             >
                 Wyczyść
-            </button> */}
+            </button>
         </form>
         
     );
 }
 
-export default App; 
+export default App;
